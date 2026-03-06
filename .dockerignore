@@ -1,7 +1,52 @@
+# ---------- Python ----------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
 
-backend/postgres-data/
+# virtual environments
+.venv/
+venv/
+env/
 py_backend/.venv/
-backend/postgres-data/
-py_backend/.venv/
+
+# python caches
+.mypy_cache/
+.pytest_cache/
+.cache/
+.hypothesis/
+
+# logs
+*.log
+
+# ---------- Git ----------
+.git
+.gitignore
+
+# ---------- Env ----------
+.env
+.env.*
+
+# ---------- Tests ----------
+tests/
+
+# ---------- Docs ----------
+*.md
+README.md
+
+# ---------- Node ----------
+node_modules/
+frontend/node_modules/
+
+# ---------- Build output ----------
+dist/
+build/
+
+# ---------- Project data ----------
 backend/postgres-data/
 backend/uploads/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
