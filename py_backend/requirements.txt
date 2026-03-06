@@ -26,8 +26,8 @@ Pillow-Heif>=1.0.0
 imageio>=2.31.0
 
 # Data Processing & Validation
-pydantic>=2.7.0
-pydantic-settings>=0.2.0
+pydantic>=2.7.0,<3
+pydantic-settings>=2.0.0,<3
 jsonschema>=4.19.0
 orjson>=3.9.0
 
