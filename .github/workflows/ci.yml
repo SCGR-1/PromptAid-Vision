@@ -7,6 +7,18 @@ jobs:
     runs-on: ubuntu-latest
 
     services:
+      minio:
+        image: minio/minio:latest
+        env:
+          MINIO_ROOT_USER: promptaid
+          MINIO_ROOT_PASSWORD: promptaid
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -s http://localhost:9000/minio/health/live > /dev/null 2>&1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
       postgres:
         image: postgres:16
         env:
@@ -32,12 +44,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
 
       - name: Install & build front-end
         run: |
           cd frontend
           npm ci
-          npm run lint || echo "Linting failed"
+          npm run lint
           npm run build
         env:
           CI: true
@@ -47,12 +60,11 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: "3.11"
+          cache: "pip"
 
       - name: Install Python dependencies
         run: |
           cd py_backend
-          python -m venv .venv
-          source .venv/bin/activate
           pip install --upgrade pip
           pip install -r requirements.txt
 
@@ -114,6 +126,13 @@ jobs:
                   else:
                       raise
           "
+      - name: Wait for Postgres
+        run: |
+          for i in {1..30}; do
+            pg_isready -U promptaid -d promptaid > /dev/null 2>&1 && break
+            echo "Waiting for Postgres..."
+            sleep 2
+          done
 
       - name: Run database migrations
         env:
